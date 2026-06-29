@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruang Belajar</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<script>
+tailwind.config = {
+    darkMode: 'class'
+}
+</script>
+
+</head>
+
+<body class="bg-white text-slate-800 dark:bg-slate-900 dark:text-white transition-colors duration-300">
+
+<!-- NAVBAR -->
+<nav id="navbar"
+class="fixed top-0 left-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-md z-50 transition-all duration-300">
+
+    <div class="container mx-auto px-6">
+
+        <div class="flex justify-between items-center h-20">
+
+            <!-- LOGO -->
+            <a href="#home"
+               class="text-3xl font-extrabold text-blue-600">
+                Ruang Belajar
+            </a>
+
+            <!-- DESKTOP MENU -->
+            <div class="hidden lg:flex items-center gap-8">
+
+                <a href="#home"
+                   class="font-medium text-slate-800 dark:text-white hover:text-blue-600 transition">
+                    Home
+                </a>
+
+                <!-- DROPDOWN LAYANAN -->
+                <div class="relative">
+
+                    <button
+                        id="layananBtn"
+                        class="font-medium text-slate-800 dark:text-white hover:text-blue-600 transition">
+
+                        Layanan ▼
+
+                    </button>
+
+                    <div
+                        id="layananMenu"
+                        class="hidden absolute top-12 left-0 w-60 rounded-xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xl">
+
+                        <a href="#program"
+                           class="block px-5 py-3 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-slate-700 transition">
+                            Program Bimbel
+                        </a>
+
+                        <a href="#jenjang"
+                           class="block px-5 py-3 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-slate-700 transition">
+                            Jenjang Pendidikan
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- DROPDOWN ABOUT -->
+                <div class="relative">
+
+                    <button
+                        id="aboutBtn"
+                        class="font-medium text-slate-800 dark:text-white hover:text-blue-600 transition">
+
+                        About Us ▼
+
+                    </button>
+
+                    <div
+                        id="aboutMenu"
+                        class="hidden absolute top-12 left-0 w-60 rounded-xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-2xl">
+
+                        <a href="#tentang"
+                           class="block px-5 py-3 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-slate-700 transition">
+                            Tentang Kami
+                        </a>
+
+                        <a href="#kegiatan"
+                           class="block px-5 py-3 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-slate-700 transition">
+                            Kegiatan Kami
+                        </a>
+
+                        <a href="#testimoni"
+                           class="block px-5 py-3 text-slate-700 dark:text-white hover:bg-blue-50 dark:hover:bg-slate-700 transition">
+                            Testimoni
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <a href="#alamat"
+                   class="font-medium text-slate-800 dark:text-white hover:text-blue-600 transition">
+                    Alamat
+                </a>
+
+                <a href="#kontak"
+                   class="font-medium text-slate-800 dark:text-white hover:text-blue-600 transition">
+                    Kontak
+                </a>
+
+                <!-- DARK MODE -->
+                <button
+                    id="darkToggle"
+                    class="w-14 h-10 rounded-xl bg-gray-200 dark:bg-slate-700 hover:scale-105 transition">
+
+                    🌙
+
+                </button>
+
+            </div>
+
+            <!-- MOBILE BUTTON -->
+            <button
+                id="mobileBtn"
+                class="lg:hidden text-3xl text-slate-800 dark:text-white">
+
+                ☰
+
+            </button>
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div
+            id="mobileMenu"
+            class="hidden lg:hidden pb-6">
+
+            <div class="flex flex-col gap-3 pt-5">
+
+                <a href="#home"
+                   class="text-slate-800 dark:text-white">
+                    Home
+                </a>
+
+                <a href="#program"
+                   class="text-slate-800 dark:text-white">
+                    Program Bimbel
+                </a>
+
+                <a href="#jenjang"
+                   class="text-slate-800 dark:text-white">
+                    Jenjang Pendidikan
+                </a>
+
+                <a href="#harga"
+                   class="text-slate-800 dark:text-white">
+                    Harga
+                </a>
+
+                <a href="#tentang"
+                   class="text-slate-800 dark:text-white">
+                    Tentang Kami
+                </a>
+
+                <a href="#kegiatan"
+                   class="text-slate-800 dark:text-white">
+                    Kegiatan Kami
+                </a>
+
+                <a href="#testimoni"
+                   class="text-slate-800 dark:text-white">
+                    Testimoni
+                </a>
+
+                <a href="#alamat"
+                   class="text-slate-800 dark:text-white">
+                    Alamat
+                </a>
+
+                <a href="#kontak"
+                   class="text-slate-800 dark:text-white">
+                    Kontak
+                </a>
+
+                <button
+                    id="darkToggleMobile"
+                    class="mt-3 w-fit px-5 py-2 rounded-xl bg-gray-200 dark:bg-slate-700 text-slate-800 dark:text-white">
+
+                    🌙 Dark Mode
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+                <!-- DARK MODE -->
+                <button
+                id="darkToggle"
+                class="bg-gray-200 px-4 py-2 rounded-lg hover:bg-gray-300">
+
+                    🌙
+
+                </button>
+
+            </div>
+
+            <!-- Mobile Button -->
+            <button
+            id="mobileBtn"
+            class="lg:hidden text-3xl">
+
+                ☰
+
+            </button>
+
+        </div>
+
+        <!-- MOBILE MENU -->
+        <div
+        <div id="mobileMenu"
+class="hidden lg:hidden pb-6 bg-white dark:bg-slate-900">
+
+            <div class="flex flex-col gap-4">
+
+                <a href="#home">Home</a>
+
+                <a href="#program">
+                    Program Bimbel
+                </a>
+
+                <a href="#jenjang">
+                    Jenjang Pendidikan
+                </a>
+
+                <a href="#tentang">
+                    Tentang Kami
+                </a>
+
+                <a href="#kegiatan">
+                    Kegiatan Kami
+                </a>
+
+                <a href="#testimoni">
+                    Testimoni
+                </a>
+
+                <a href="#alamat">
+                    Alamat
+                </a>
+
+                <a href="#kontak">
+                    Kontak
+                </a>
+
+                <button
+                id="darkToggleMobile"
+                class="bg-gray-200 px-4 py-2 rounded-lg w-fit">
+
+                    🌙 Dark Mode
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section
+id="home"
+class="relative overflow-hidden bg-sky-50 dark:bg-slate-900 pt-32 pb-20 transition-colors duration-300">
+
+    <!-- Background Blur -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-100 dark:bg-blue-900 rounded-full blur-3xl opacity-70"></div>
+
+    <div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-100 dark:bg-slate-800 rounded-full blur-3xl opacity-60"></div>
+
+    <div class="container mx-auto px-6 relative z-10">
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- KIRI -->
+            <div>
+
+                <!-- Badge -->
+                <span class="inline-flex items-center bg-blue-100 dark:bg-slate-800 text-blue-700 dark:text-blue-300 px-4 py-2 rounded-full font-semibold text-sm">
+
+                    ⭐ Bimbel Terpercaya di Jombang
+
+                </span>
+
+                <!-- Judul -->
+                <h1 class="mt-6 text-5xl lg:text-6xl font-extrabold leading-tight text-slate-800 dark:text-white">
+
+                    Belajar Lebih Mudah
+
+                    <br>
+
+                    <span class="text-blue-600">
+                        Bersama Ruang Belajar
+                    </span>
+
+                </h1>
+
+                <!-- Deskripsi -->
+                <p class="mt-6 text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl">
+
+                    Ruang Belajar hadir untuk membantu siswa memahami pelajaran
+                    dengan cara yang menyenangkan, efektif, dan sesuai kebutuhan.
+                    Didukung tutor berpengalaman serta metode belajar yang interaktif.
+
+                </p>
+
+                <!-- Tombol -->
+                <div class="flex flex-wrap gap-4 mt-8">
+
+                    <a
+                    href="#kontak"
+                    class="bg-blue-600 text-white px-8 py-4 rounded-xl font-bold shadow-lg hover:bg-blue-700 hover:scale-105 transition">
+
+                        Daftar Sekarang
+
+                    </a>
+
+                    <a
+                    href="#tentang"
+                    class="border-2 border-blue-600 text-blue-600 dark:text-blue-300 px-8 py-4 rounded-xl font-semibold hover:bg-blue-600 hover:text-white transition">
+
+                        Pelajari Lebih Lanjut
+
+                    </a>
+
+                </div>
+
+                <!-- Statistik -->
+                <div class="grid grid-cols-3 gap-6 mt-12">
+
+                    <div>
+
+                        <h3 class="text-3xl font-bold text-blue-600">
+                            100+
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-slate-300">
+                            Siswa Aktif
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-3xl font-bold text-blue-600">
+                            5+
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-slate-300">
+                            Program
+                        </p>
+
+                    </div>
+
+                    <div>
+
+                        <h3 class="text-3xl font-bold text-blue-600">
+                            98%
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-slate-300">
+                            Kepuasan
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- KANAN -->
+            <div class="flex justify-center">
+
+                <div class="relative">
+
+                    <div class="absolute inset-0 bg-blue-300 dark:bg-blue-800 rounded-full blur-3xl opacity-30"></div>
+
+                    <img
+                    src="assets/logo.jpeg"
+                    alt="Ruang Belajar"
+                    class="relative w-[280px] md:w-[350px] lg:w-[420px] rounded-3xl shadow-2xl hover:scale-105 transition duration-500">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FITUR UNGGULAN -->
+<section
+class="bg-sky-50 dark:bg-slate-900 py-16 transition-colors duration-300">
+
+    <div class="container mx-auto px-6">
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <!-- Reguler -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-lg hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-4">
+                    📚
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-800 dark:text-white">
+                    Reguler
+                </h3>
+
+                <p class="text-slate-600 dark:text-slate-300 text-sm mt-3">
+                    Belajar bersama teman sebaya dalam suasana yang aktif dan menyenangkan.
+                </p>
+
+            </div>
+
+            <!-- Privat -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-lg hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-4">
+                    👨‍🏫
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-800 dark:text-white">
+                    Privat
+                </h3>
+
+                <p class="text-slate-600 dark:text-slate-300 text-sm mt-3">
+                    Pembelajaran lebih fokus sesuai kebutuhan dan target siswa.
+                </p>
+
+            </div>
+
+            <!-- Semi Privat -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-lg hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-4">
+                    👥
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-800 dark:text-white">
+                    Semi Privat
+                </h3>
+
+                <p class="text-slate-600 dark:text-slate-300 text-sm mt-3">
+                    Kelompok kecil yang membuat proses belajar lebih efektif.
+                </p>
+
+            </div>
+
+            <!-- Jenjang -->
+            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl text-center shadow-lg hover:-translate-y-2 transition">
+
+                <div class="text-5xl mb-4">
+                    🎓
+                </div>
+
+                <h3 class="font-bold text-xl text-slate-800 dark:text-white">
+                    Online Class
+                </h3>
+
+                <p class="text-slate-600 dark:text-slate-300 text-sm mt-3">
+                    Melayani program Online Class dengan media via zoom
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TENTANG -->
+<section
+id="tentang"
+class="py-20 bg-sky-50 dark:bg-slate-800 transition-colors duration-300">
+
+    <div class="container mx-auto px-6 text-center max-w-4xl">
+
+        <h2 class="text-4xl font-bold text-slate-800 dark:text-white">
+            Tentang Kami
+        </h2>
+
+        <p class="mt-6 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+
+            Ruang Belajar adalah lembaga bimbingan belajar yang berkomitmen
+            membantu siswa memahami pelajaran dengan cara yang mudah,
+            menyenangkan, dan efektif. Kami menghadirkan metode pembelajaran
+            yang disesuaikan dengan kebutuhan setiap siswa dari PAUD hingga SMA/SMK.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- PROGRAM -->
+<section
+id="program"
+class="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+
+    <div class="container mx-auto px-6">
+
+        <h2 class="text-4xl font-bold text-center text-slate-800 dark:text-white mb-4">
+            Program Bimbel
+        </h2>
+
+        <p class="text-center text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-14">
+            Pilih program belajar yang sesuai dengan kebutuhan putra-putri Anda.
+            Tersedia kelas Reguler, Privat, dan Semi Privat dengan biaya yang terjangkau.
+        </p>
+
+        <div class="grid md:grid-cols-3 gap-8">
+
+            <!-- REGULER -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 text-center hover:-translate-y-2 hover:shadow-2xl transition">
+
+                <div class="text-6xl mb-5">📚</div>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-white">
+                    Reguler
+                </h3>
+
+                <p class="mt-4 text-slate-600 dark:text-slate-300">
+                    Belajar bersama teman sebaya dengan suasana yang aktif,
+                    menyenangkan, dan interaktif.
+                </p>
+
+                <div class="mt-6">
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Mulai dari
+                    </p>
+
+                    <h4 class="text-4xl font-extrabold text-blue-600 mt-1">
+                        Rp3.000
+                    </h4>
+
+                    <p class="text-slate-500 dark:text-slate-400">
+                        / hari
+                    </p>
+
+                </div>
+
+                <a href="#kontak"
+                   class="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition">
+                    Daftar Sekarang
+                </a>
+
+            </div>
+
+            <!-- PRIVAT -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 text-center hover:-translate-y-2 hover:shadow-2xl transition border-2 border-blue-600">
+
+                <div class="text-6xl mb-5">👨‍🏫</div>
+
+                <span class="inline-block bg-blue-600 text-white text-xs px-3 py-1 rounded-full mb-3">
+                    Paling Favorit
+                </span>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-white">
+                    Privat
+                </h3>
+
+                <p class="mt-4 text-slate-600 dark:text-slate-300">
+                    Pembelajaran satu guru satu siswa sehingga lebih fokus,
+                    efektif, dan sesuai kebutuhan belajar.
+                </p>
+
+                <div class="mt-6">
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Mulai dari
+                    </p>
+
+                    <h4 class="text-4xl font-extrabold text-blue-600 mt-1">
+                        Rp100K
+                    </h4>
+
+                    <p class="text-slate-500 dark:text-slate-400">
+                        / bulan*
+                    </p>
+
+                </div>
+
+                <a href="#kontak"
+                   class="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition">
+                    Daftar Sekarang
+                </a>
+
+            </div>
+
+            <!-- SEMI PRIVAT -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8 text-center hover:-translate-y-2 hover:shadow-2xl transition">
+
+                <div class="text-6xl mb-5">👥</div>
+
+                <h3 class="text-2xl font-bold text-slate-800 dark:text-white">
+                    Semi Privat
+                </h3>
+
+                <p class="mt-4 text-slate-600 dark:text-slate-300">
+                    Belajar dalam kelompok kecil maksimal 3 siswa sehingga
+                    tetap fokus namun biaya jauh lebih hemat.
+                </p>
+
+                <div class="mt-6">
+
+                    <p class="text-sm text-slate-500 dark:text-slate-400">
+                        Lebih Hemat
+                    </p>
+
+                    <h4 class="text-3xl font-extrabold text-blue-600 mt-1">
+                        Maks. 3 Anak
+                    </h4>
+
+                    <p class="text-slate-500 dark:text-slate-400">
+                        Biaya dibagi bersama
+                    </p>
+
+                </div>
+
+                <a href="#kontak"
+                   class="inline-block mt-8 bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-xl font-semibold transition">
+                    Daftar Sekarang
+                </a>
+
+            </div>
+
+        </div>
+
+        <p class="text-center mt-10 text-sm text-slate-500 dark:text-slate-400">
+            *Harga dapat menyesuaikan jenjang pendidikan, lokasi, dan jumlah pertemuan.
+        </p>
+
+    </div>
+
+</section>
+
+<!-- JENJANG -->
+<section
+id="jenjang"
+class="py-20 bg-sky-50 dark:bg-slate-800 transition-colors duration-300">
+
+    <div class="container mx-auto px-6">
+
+        <h2 class="text-4xl font-bold text-center mb-12 text-slate-800 dark:text-white">
+            Jenjang Pendidikan
+        </h2>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-6">
+
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg text-center font-semibold text-slate-800 dark:text-white">
+                PAUD
+            </div>
+
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg text-center font-semibold text-slate-800 dark:text-white">
+                TK
+            </div>
+
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg text-center font-semibold text-slate-800 dark:text-white">
+                SD
+            </div>
+
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg text-center font-semibold text-slate-800 dark:text-white">
+                SMP
+            </div>
+
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg text-center font-semibold text-slate-800 dark:text-white">
+                SMA / SMK
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- KEGIATAN -->
+<section
+id="kegiatan"
+class="py-24 bg-sky-50 dark:bg-slate-900 transition-colors duration-300">
+
+    <div class="container mx-auto px-6">
+
+        <!-- Judul -->
+        <h2 class="text-4xl font-bold text-center text-slate-800 dark:text-white mb-4">
+            Kegiatan Kami
+        </h2>
+
+        <p class="text-center text-slate-600 dark:text-slate-300 mb-12 max-w-3xl mx-auto">
+            Dokumentasi aktivitas belajar siswa Ruang Belajar dalam program
+            Reguler, Privat, dan Semi Privat.
+        </p>
+
+        <!-- GRID -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <!-- FOTO 1 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler-Kelas 1.jpeg"
+                    alt="Reguler Kelas 1"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Kelas 1
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 2 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler-Kelas 2.jpeg"
+                    alt="Reguler Kelas 2"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Kelas 2
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 3 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler-Kelas 3.jpeg"
+                    alt="Reguler Kelas 3"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Kelas 3
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 4 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler-Kelas 4.jpeg"
+                    alt="Reguler Kelas 4"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Kelas 4
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 5 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler-Kelas 5.jpeg"
+                    alt="Reguler Kelas 5"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Kelas 5
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 6 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler-Kelas 6.jpeg"
+                    alt="Reguler Kelas 6"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Kelas 6
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 7 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler Calistung.jpeg"
+                    alt="Calistung"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Calistung
+                    </h3>
+                </div>
+            </div>
+
+            <!-- FOTO 8 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Reguler Mengaji.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Reguler Mengaji
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 9 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Privat-SD.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Privat SD
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 10 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Privat-SD 2.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Privat SD
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 11 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Privat-Calistung.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Privat Calistung
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 12 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Privat-SMP.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Privat SMP
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 13 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Privat-SMA.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Privat SMA
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 14 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Semi Privat.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Semi Privat
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 15 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Foto Bersama.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Foto Bersama Ruang Belajar
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 16 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Tarka Fest Lomba TO.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Tarka Fest Lomba TO SD
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 17-->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Tarka Fest Lomba Mewarnai.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Tarka Fest Lomba Mewarnai
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 18 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Berenang.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Outdoor Berenang
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 19 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Berbagi Takjil.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Berbagi Takjil
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 20 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Buka Bersama.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Berbuka puasa bersama
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 21 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Sholat Berjamaah.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Sholat Berjamaah
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 22 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Sholat.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Sholat Berjamaah
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 23 -->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Lomba Agustusan.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Foto Bersama Lomba 17 Agustusan
+                    </h3>
+                </div>
+            </div>
+
+             <!-- FOTO 24-->
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:-translate-y-2 hover:shadow-xl transition duration-300">
+                <img
+                    src="assets/Rasya.jpeg"
+                    alt="Mengaji"
+                    class="w-full h-64 object-cover">
+
+                <div class="p-4">
+                    <h3 class="font-bold text-center text-slate-800 dark:text-white">
+                        Prestasi Ranking 2 Siswa Ruang Belajar 
+                    </h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TESTIMONI -->
+<section id="testimoni"
+class="py-20 bg-sky-50 dark:bg-slate-800 transition-colors duration-300">
+
+    <div class="container mx-auto px-6">
+
+        <h2 class="text-4xl font-bold text-center text-slate-800 dark:text-white mb-12">
+            Testimoni
+        </h2>
+
+        <div class="grid md:grid-cols-3 gap-6">
+
+            <!-- Testimoni 1 -->
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg">
+
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    "Anak saya jadi lebih mudah memahami pelajaran.
+                    Guru-gurunya sangat sabar."
+                </p>
+
+                <h4 class="mt-4 font-bold text-blue-600">
+                    - Wali Murid
+                </h4>
+
+            </div>
+
+            <!-- Testimoni 2 -->
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg">
+
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    "Belajarnya menyenangkan dan tidak membosankan."
+                </p>
+
+                <h4 class="mt-4 font-bold text-blue-600">
+                    - Siswa SMP
+                </h4>
+
+            </div>
+
+            <!-- Testimoni 3 -->
+            <div class="bg-white dark:bg-slate-700 p-6 rounded-2xl shadow-lg">
+
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                    "Nilai sekolah saya naik setelah ikut Ruang Belajar."
+                </p>
+
+                <h4 class="mt-4 font-bold text-blue-600">
+                    - Siswa SMA
+                </h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ALAMAT -->
+<section id="alamat" class="py-20">
+
+    <div class="container mx-auto px-6">
+
+        <h2 class="text-4xl font-bold text-center mb-12">
+            Alamat
+        </h2>
+
+        <iframe
+            src="https://maps.google.com/maps?q=-7.46981621,112.23612021&z=17&output=embed"
+            width="100%"
+            height="450"
+            class="rounded-xl">
+        </iframe>
+
+    </div>
+
+</section>
+
+<!-- KONTAK -->
+<section
+id="kontak"
+class="py-16 md:py-24 bg-slate-800">
+
+    <div class="container mx-auto px-6 max-w-2xl">
+
+        <h2 class="text-4xl font-bold text-center text-white mb-10">
+            Pendaftaran
+        </h2>
+
+        <form
+        id="waForm"
+        class="bg-slate-700 p-6 md:p-8 rounded-2xl shadow-xl space-y-4">
+
+            <!-- Nama -->
+            <input
+                id="nama"
+                type="text"
+                placeholder="Nama Lengkap"
+                required
+                class="w-full p-3 rounded-xl border border-slate-500 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            <!-- Program -->
+            <select
+                id="program"
+                required
+                class="w-full p-3 rounded-xl border border-slate-500 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <option value="" selected disabled>
+                    Pilih Program
+                </option>
+
+                <option>Reguler</option>
+                <option>Privat</option>
+                <option>Semi Privat</option>
+
+            </select>
+
+            <!-- Jenjang -->
+            <select
+                id="jenjang"
+                required
+                class="w-full p-3 rounded-xl border border-slate-500 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                <option value="" selected disabled>
+                    Pilih Jenjang
+                </option>
+
+                <option>PAUD</option>
+                <option>SD</option>
+                <option>SMP</option>
+                <option>SMA/SMK</option>
+
+            </select>
+
+            <!-- WhatsApp -->
+            <input
+                id="wa"
+                type="tel"
+                placeholder="No WhatsApp"
+                required
+                class="w-full p-3 rounded-xl border border-slate-500 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            <!-- Tombol -->
+            <button
+                type="submit"
+                class="w-full bg-blue-600 text-white p-3 rounded-xl font-bold hover:bg-blue-700 transition duration-300">
+
+                Daftar via WhatsApp
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<script src="script.js"></script>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-white py-12">
+
+    <div class="container mx-auto px-6">
+
+        <div class="grid md:grid-cols-3 gap-10">
+
+            <div>
+
+                <h3 class="text-2xl font-bold mb-4">
+                    Ruang Belajar
+                </h3>
+
+                <p class="text-gray-400">
+
+                    Belajar lebih mudah dan menyenangkan
+                    bersama tutor berpengalaman.
+
+                </p>
+
+            </div>
+
+            <div>
+
+                <h4 class="font-bold mb-4">
+                    Menu
+                </h4>
+
+                <ul class="space-y-2">
+
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#program">Program</a></li>
+                    <li><a href="#kegiatan">Kegiatan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+
+                </ul>
+
+            </div>
+
+            <div>
+
+                <h4 class="font-bold mb-4">
+                    Hubungi Kami
+                </h4>
+
+                <p>📍 Sentul, Tembelang, Jombang</p>
+                <p>📱 0877-8816-7233</p>
+
+            </div>
+
+        </div>
+
+        <hr class="my-8 border-gray-700">
+
+        <p class="text-center text-gray-400">
+
+            © 2026 Ruang Belajar.
+            All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+</body>
+</html>
